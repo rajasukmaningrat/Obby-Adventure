@@ -5,10 +5,10 @@
 local Workspace = game:GetService("Workspace")
 
 local STAGE_COUNT = 20
-local PLATFORMS_PER_STAGE = 3
+local PLATFORM_PER_STAGE = 3
 
-local PLATFORMS_SIZE = Vector3.new(12, 2, 12)
-local PLATFORMS_GAP_DISTANCE = 14
+local PLATFORM_SIZE = Vector3.new(12, 2, 12)
+local PLATFORM_GAP_DISTANCE = 14
 local STAGE_DISTANCE = 42
 
 -- create or reset only the folder owned by this generator.
@@ -29,9 +29,10 @@ local function createPart(name, size, position, color, material)
   part.Size = size
   part.Position = position
   part.Ancored = true
+  part.Color = color
   part.Material = material or Enum.Material.SmoothPlastic
 
-  part.TopSurfe = Enum.SurfaceType.Smooth
+  part.TopSurface = Enum.SurfaceType.Smooth
   part.BottomSurface = Enum.SurfaceType.Smooth
   part.Parent = mapFolder
 
@@ -61,18 +62,18 @@ for stage = 1, STAGE_COUNT do
   local hue = (stage - 1) / STAGE_COUNT
   local stageColor = Color3.fromHSV(hue, 0.8, 1)
 
-  for step = 1, PLATFORMS_PER_STAGE do
+  for step = 1, PLATFORM_PER_STAGE do
     local distance = 
       21
       + ((stage - 1) * STAGE_DISTANCE)
-      + ((step - 1) * PLATFORMS_GAP_DISTANCE)
+      + ((step - 1) * PLATFORM_GAP_DISTANCE)
     
     local xOffset = ({-5, 0, 5}) [step]
     local height = ({3, 5, 3}) [step]
 
     createPart(
       string.format("Stage_%02d_Platform_%02d", stage, step),
-      PLATFORMS_SIZE,
+      PLATFORM_SIZE,
       Vector3.new(xOffset, height, distance),
       stageColor
     )
@@ -84,19 +85,20 @@ end
 local finishDistance = 
   21
   + ((STAGE_COUNT - 1) * STAGE_DISTANCE)
-  * (PLATFORMS_PER_STAGE * PLATFORMS_GAP_DISTANCE)
-  * 10
+  + (PLATFORM_PER_STAGE * PLATFORM_GAP_DISTANCE)
+  + 10
 
 createPart(
   "FinishPlatform",
   Vector3.new(30, 2, 30),
-  Vector3.new(0, 3, -finishDistance),
+  Vector3.new(0, 3, finishDistance),
   Color3.fromRGB(255, 210, 50),
   Enum.Material.Neon
 )
 
 print("============")
-print("OBBY ADVENTURE MAP GENERED")
+print("OBBY ADVENTURE MAP GENERATED")
 print('Stage ' .. STAGE_COUNT)
-print("Platforms:", STAGE_COUNT * PLATFORMS_PER_STAGE)
+print("Platforms:", STAGE_COUNT * PLATFORM_PER_STAGE)
 print("=============")
+
