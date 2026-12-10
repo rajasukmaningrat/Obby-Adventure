@@ -101,4 +101,3 @@ print("OBBY ADVENTURE MAP GENERATED")
 print('Stage ' .. STAGE_COUNT)
 print("Platforms:", STAGE_COUNT * PLATFORM_PER_STAGE)
 print("=============")
-
