@@ -74,7 +74,7 @@ for stage = 1, STAGE_COUNT do
     createPart(
       string.format("Stage_%02d_Platform_%02d", stage, step),
       PLATFORM_SIZE,
-      Vector3.new(xOffset, height, distance),
+      Vector3.new(xOffset, height, -distance),
       stageColor
     )
     -- create platform logic here
@@ -91,7 +91,7 @@ local finishDistance =
 createPart(
   "FinishPlatform",
   Vector3.new(30, 2, 30),
-  Vector3.new(0, 3, finishDistance),
+  Vector3.new(0, 3, -finishDistance),
   Color3.fromRGB(255, 210, 50),
   Enum.Material.Neon
 )
