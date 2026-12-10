@@ -28,7 +28,7 @@ local function createPart(name, size, position, color, material)
   part.Name = name
   part.Size = size
   part.Position = position
-  part.Ancored = true
+  part.Anchored = true
   part.Color = color
   part.Material = material or Enum.Material.SmoothPlastic
 
