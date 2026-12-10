@@ -2,3 +2,5 @@
 *.rbxlx.lock
 
 sourcemap.json
+
+build/
