@@ -39,7 +39,7 @@ local function createPart(name, size, position, color, material)
   return part
 end
 
--- Starting ara
+-- Starting area
 createPart(
   "StartingPlatform",
   Vector3.new(30, 2, 30),
@@ -57,7 +57,7 @@ spawn.Neutral = true
 spawn.Duration = 0
 spawn.Parent = mapFolder
 
--- Genere 20 stages
+-- Generate 20 stages
 for stage = 1, STAGE_COUNT do 
   local hue = (stage - 1) / STAGE_COUNT
   local stageColor = Color3.fromHSV(hue, 0.8, 1)
@@ -68,8 +68,8 @@ for stage = 1, STAGE_COUNT do
       + ((stage - 1) * STAGE_DISTANCE)
       + ((step - 1) * PLATFORM_GAP_DISTANCE)
     
-    local xOffset = ({-5, 0, 5}) [step]
-    local height = ({3, 5, 3}) [step]
+    local xOffset = ({-5, 0, 5})[step]
+    local height = ({3, 5, 3})[step]
 
     createPart(
       string.format("Stage_%02d_Platform_%02d", stage, step),
@@ -77,7 +77,33 @@ for stage = 1, STAGE_COUNT do
       Vector3.new(xOffset, height, -distance),
       stageColor
     )
-    -- create platform logic here
+
+    if step == 3 then
+      local checkpoint = Instance.new("SpawnLocation")
+
+      checkpoint.Name = string.format("Checkpoint_Stage_%02d", stage)
+      checkpoint.Size = Vector3.new(6, 1, 6)
+      checkpoint.Position = Vector3.new(xOffset, height + 1.5, -distance)
+      checkpoint.Anchored = true
+      checkpoint.Neutral = true
+      checkpoint.Duration = 0
+      checkpoint.Color = Color3.fromRGB(50, 255, 100)
+      checkpoint.Material = Enum.Material.Neon
+      checkpoint.Parent = mapFolder
+    end
+
+    -- create kill brick on the second platform
+    if step == 2 then
+      local killxOffset = (stage % 2 == 0) and 3 or -3
+
+      createPart(
+        string.format("KillBrick_Stage_%02d", stage),
+        Vector3.new(5, 1, 5),
+        Vector3.new(killxOffset, height + 1.5, -distance),
+        Color3.fromRGB(255, 40, 40),
+        Enum.Material.Neon
+      )
+    end
   end
 end
 
@@ -100,4 +126,5 @@ print("============")
 print("OBBY ADVENTURE MAP GENERATED")
 print('Stage ' .. STAGE_COUNT)
 print("Platforms:", STAGE_COUNT * PLATFORM_PER_STAGE)
+print("Kill Bricks:", STAGE_COUNT)
 print("=============")
